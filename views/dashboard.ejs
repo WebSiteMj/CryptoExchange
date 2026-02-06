@@ -1,0 +1,106 @@
+<% layout('layout') %>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Markets</h2>
+    <p class="muted">Live prices are static in this prototype; update manually in code as needed.</p>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Pair</th>
+          <th>Price (USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% markets.forEach(function (m) { %>
+        <tr>
+          <td><%= m.symbol %></td>
+          <td><%= m.price.toLocaleString() %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Place order</h2>
+
+    <p class="muted">
+      KYC status:
+      <span class="badge <%= kycStatus === 'approved' ? 'badge-success' : kycStatus === 'pending_review' ? 'badge-warning' : 'badge-neutral' %>">
+        <%= kycStatus %>
+      </span>
+    </p>
+
+    <% if (kycStatus !== 'approved') { %>
+    <div class="alert alert-warning">
+      Complete and get approval on your
+      <a href="/kyc/form">KYC profile</a>
+      before placing trades.
+    </div>
+    <% } %>
+
+    <form method="post" action="/exchange/order" class="form-grid">
+      <label>
+        Market
+        <select name="symbol" required>
+          <% markets.forEach(function (m) { %>
+          <option value="<%= m.symbol %>"><%= m.symbol %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <label>
+        Side
+        <select name="side" required>
+          <option value="buy">Buy</option>
+          <option value="sell">Sell</option>
+        </select>
+      </label>
+
+      <label>
+        Quantity
+        <input type="number" name="quantity" step="0.0001" min="0" required />
+      </label>
+
+      <button type="submit" class="btn btn-primary" <% if (kycStatus !== 'approved') { %>disabled<% } %>>
+        Submit order
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Your orders</h2>
+
+  <% if (!orders.length) { %>
+  <p class="muted">You have not placed any orders yet.</p>
+  <% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Market</th>
+        <th>Side</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% orders.forEach(function (o) { %>
+      <tr>
+        <td><%= o.id %></td>
+        <td><%= o.symbol %></td>
+        <td class="<%= o.side === 'buy' ? 'text-buy' : 'text-sell' %>"><%= o.side %></td>
+        <td><%= o.quantity %></td>
+        <td><%= o.price %></td>
+        <td><%= o.createdAt %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% } %>
+</section>
+

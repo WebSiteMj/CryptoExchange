@@ -1,0 +1,49 @@
+<% layout('layout') %>
+
+<section class="card">
+  <h1>KYC verification</h1>
+  <p class="muted">
+    Provide your details to complete Know Your Customer (KYC) checks. This prototype simulates approval
+    and does not connect to a real provider.
+  </p>
+
+  <p class="status-pill">
+    Current KYC status:
+    <span class="badge <%= status === 'approved' ? 'badge-success' : status === 'pending_review' ? 'badge-warning' : 'badge-neutral' %>">
+      <%= status %>
+    </span>
+  </p>
+
+  <% if (errors && errors.length) { %>
+  <ul class="alert alert-error">
+    <% errors.forEach(function (e) { %>
+    <li><%= e %></li>
+    <% }) %>
+  </ul>
+  <% } %>
+
+  <form method="post" action="/kyc/form" class="form-grid">
+    <label>
+      Full name
+      <input type="text" name="fullName" value="<%= values.fullName || '' %>" required />
+    </label>
+
+    <label>
+      Date of birth
+      <input type="date" name="dateOfBirth" value="<%= values.dateOfBirth || '' %>" required />
+    </label>
+
+    <label>
+      Residential address
+      <textarea name="address" rows="3" required><%= values.address || '' %></textarea>
+    </label>
+
+    <label>
+      Government ID number
+      <input type="text" name="idNumber" value="<%= values.idNumber || '' %>" required />
+    </label>
+
+    <button type="submit" class="btn btn-primary">Submit KYC</button>
+  </form>
+</section>
+

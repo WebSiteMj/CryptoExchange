@@ -1,0 +1,39 @@
+<% layout('layout') %>
+
+<section class="card auth-card">
+  <h1>Create account</h1>
+  <p class="muted">Register to access the crypto exchange and submit your KYC.</p>
+
+  <% if (errors && errors.length) { %>
+  <ul class="alert alert-error">
+    <% errors.forEach(function (e) { %>
+    <li><%= e %></li>
+    <% }) %>
+  </ul>
+  <% } %>
+
+  <form method="post" action="/register" class="form-grid">
+    <label>
+      Email
+      <input type="email" name="email" value="<%= values.email || '' %>" required />
+    </label>
+
+    <label>
+      Full name
+      <input type="text" name="fullName" value="<%= values.fullName || '' %>" required />
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+  </form>
+
+  <p class="muted">
+    Already have an account?
+    <a href="/login">Log in</a>
+  </p>
+</section>
+

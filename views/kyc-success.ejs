@@ -1,0 +1,18 @@
+<% layout('layout') %>
+
+<section class="card">
+  <h1>KYC submitted</h1>
+  <p class="muted">
+    Your KYC details have been submitted. In this prototype, your status is automatically updated.
+  </p>
+
+  <p class="status-pill">
+    KYC status:
+    <span class="badge <%= status === 'approved' ? 'badge-success' : status === 'pending_review' ? 'badge-warning' : 'badge-neutral' %>">
+      <%= status %>
+    </span>
+  </p>
+
+  <a href="/exchange/dashboard" class="btn btn-primary">Go to dashboard</a>
+</section>
+

@@ -1,0 +1,40 @@
+<% layout('layout') %>
+
+<section class="card auth-card">
+  <h1>Welcome back</h1>
+  <p class="muted">Log in to access your dashboard and place trades.</p>
+
+  <% if (errors && errors.length) { %>
+  <ul class="alert alert-error">
+    <% errors.forEach(function (e) { %>
+    <li><%= e %></li>
+    <% }) %>
+  </ul>
+  <% } %>
+
+  <form method="post" action="/login" class="form-grid">
+    <label>
+      Email
+      <input type="email" name="email" required />
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+
+    <button type="submit" class="btn btn-primary">Log in</button>
+  </form>
+
+  <div class="divider">or</div>
+
+  <a href="/auth/google" class="btn btn-google">
+    Log in with Google
+  </a>
+
+  <p class="muted">
+    New here?
+    <a href="/register">Create an account</a>
+  </p>
+</section>
+
